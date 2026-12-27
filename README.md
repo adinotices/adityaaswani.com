@@ -37,4 +37,4 @@ npm run check:matrix -- origin/main    # feature matrix check
 Every feature, its edge cases and its tests are in `docs/testing/FEATURES.md`.
 
 ## Deployment
-`.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main`, on the Monday 09:00 UTC rebuild (new essays from the Substack feed), and on a manual run. Pull requests only build and test. The jobs run on a self-hosted runner, so nothing deploys while it is offline.
+`.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main`, on the Monday 09:00 UTC rebuild (new essays from the Substack feed), and on a manual run. Pull requests only build and test. The jobs run on GitHub-hosted runners.
