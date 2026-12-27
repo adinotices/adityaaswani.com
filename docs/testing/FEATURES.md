@@ -47,7 +47,7 @@ Counts are from `--stats` on 2026-10-13, after this run; updated 2026-10-20 (MAT
 | 7 | Accessibility | 8 | 7 | 1 | Contrast and labels on every page. |
 | 8 | Home page content | 15 | 14 | 0 | First impression. |
 | 9 | Writing feed (build time) | 9 | 3 | 1 | Wrong or stale essays. Build-time only, so no visitor-facing failure mode. |
-| 10 | /links page | 6 | 6 | 1 | The social bio link. |
+| 10 | /links page | 7 | 7 | 1 | The social bio link. |
 | 11 | /contact and /learn-meditation | 11 | 10 | 1 | Mail links and booking. |
 | 12 | Copy-email buttons | 6 | 1 | 0 | Small. |
 | 13 | Security headers and CSP | 9 | 3 | 0 | Silent breakage of other features (NEWS-12 was a CSP gap). |
@@ -264,7 +264,6 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 | PAGE-10 | Every page on web-tablet: iPad portrait 820x1180, iPad landscape 1180x820, Android tablet 800x1280 (touch) (2026-10-29) | Loads with its h1, no sideways scroll, no control under 24 px (WCAG 2.5.8; inline text links excepted). Controls under 44 px are listed "for review" in the log, not failed. A full-page screenshot per page per profile goes to the nightly's tablet-<stamp>/ folder. | NONE | tablet.spec › PAGE-10 (6 pages × 3 profiles) |
 | PAGE-11 | Critical bytes on `/` and /support/ (2026-11-01; PAGE-07 is a timed PSI number that can't run on a loaded box) | Bytes needed for the first screen (document, CSS, preloaded fonts, LCP image; gzipped text) stay within a budget derived from PSI Slow 4G. The portrait is not lazy. No third-party script blocks parsing. | NONE | pages.spec › PAGE-11 (Chromium) |
 | PAGE-12 | Text at 200% on a 390 px phone: words stay readable on /support/, /links/ and /learn-meditation/ (fresh-user pass 2026-11-01) | Body text, buttons and links keep their words whole. Gutters and card padding were rem, so they doubled and took the width from the text. They are px now; layout at normal size is unchanged (pixel diff, PR #61). Headings are out of scope: at 50 px and up, one long word can be wider than a phone. Inline addresses in a sentence may still wrap anywhere: a break point there would split them at normal size too. PAGE-09 could not see this: nothing overflows, the words just break. | NONE | pages.spec › PAGE-12 (Chromium and WebKit) |
-| PAGE-13 | /retreat-note.js (RETREAT-NOTE, delete after 2026-12-13) | A static script any page can load: from 2026-12-13 05:00 UTC it hides [data-retreat="on"] and shows [data-retreat="off"] (CONTACT-06). It answers 200 from the site's own origin under the CSP. Its cutoff is the same instant as the build-time check in contact.astro, and the code is removed by 2026-12-15 (the unit test fails from then until it is). **Untested until the matrix audit 2026-11-09** (manual Steel check only). | NONE | content.spec › CONTACT-06 (after the cutoff, JavaScript off); retreat-note-expiry.test › contact.astro and retreat-note.js switch at the same instant; retreat-note-expiry.test › the retreat note is removed by 2026-12-15 |
 
 ## 7. Accessibility
 
@@ -319,12 +318,13 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 
 | ID | Case | Expected (and invariant) | Was | Test |
 |---|---|---|---|---|
-| LINKS-01 | Main cards | 4 cards. External ones open in a new tab with noopener. Support stays on the site and opens /support/. | NONE | content.spec › LINKS-01 |
+| LINKS-01 | Main cards | 5 cards. External ones open in a new tab with noopener. Support stays on the site and opens /support/. | NONE | content.spec › LINKS-01 |
 | LINKS-02 | Build list | 5 products. Ones without a site go to /#newsletter in view. | NONE | content.spec › LINKS-02 |
 | LINKS-03 | Own top bar | No site header. Support pill and theme switch present. og:image is og-links.jpg. | NONE | content.spec › LINKS-03 |
 | LINKS-04 | Social tiles | 12 tiles, new tab, noopener | NONE | content.spec › LINKS-04 |
 | LINKS-05 | Subscribe form | See NEWS-01..03 | NONE | newsletter.spec › NEWS-01 (/links/) |
 | LINKS-06 | Opened from Instagram/TikTok in-app browsers | Loads and links work | NONE | NONE (needs the real apps; monthly fresh-user pass) |
+| LINKS-07 | Trial registration (Aditya, 2026-12-27) | The second card opens https://dxe.io/register in a new tab. Take it down when the trial is over. | NONE | content.spec › LINKS-07 |
 
 ## 11. /contact and /learn-meditation
 
@@ -335,7 +335,6 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 | CONTACT-03 | Copy buttons for both addresses | See COPY | NONE | content.spec › COPY-01 |
 | CONTACT-04 | "Through someone else" (2026-10-29: the feature had no row) | Two intermediary cards, each with a name, an outbound link (website or YouTube, new tab, noopener) and a mailto | NONE | content.spec › CONTACT-04 |
 | CONTACT-05 | /contact with text at 200% on a 390 px phone (2026-11-01) | The mail buttons break only at the @ or a dot. **Bug found 2026-11-01:** `hello@a / dityaas / wani.co / m`. | NONE | pages.spec › CONTACT-05 (Chromium and WebKit) |
-| CONTACT-06 | Response time during the Nov 2026 retreat (RETREAT-NOTE, delete after 2026-12-13) | Until 2026-12-13 05:00 UTC the Response Time card says replies are paused until December 13; from then the usual "24-48 hours" line shows (build-time check + /retreat-note.js swap, no deploy needed). Exactly one of the two lines shows, with JavaScript off too. Tested at 04:59:59 and 05:00:00 UTC with Playwright's clock (matrix audit 2026-11-09; was a manual Steel check). | NONE | content.spec › CONTACT-06 |
 | MED-01 | Booking and questions | Two cal.com links. "Ask Questions" goes to /contact/. | NONE | content.spec › MED-01 |
 | MED-02 | /learn-meditation/ with text at 200% on a phone: a slash between two words (fresh-user pass 2026-11-03) | Each word on either side of the slash stays whole; the line breaks at the slash. **Bug found 2026-11-03** (iPhone 15 and Pixel 8 in Steel, prod fc315c8, Chrome text setting 32 px): "beginner/relativel" ended one line and "y" started the next. Chromium and WebKit do not break after a slash between letters, so overflow-wrap split the word. PAGE-12 missed it because its check skipped every token with a slash. Fix: `<wbr>` after the slash in "beginner/relatively" and "Theravada/Early"; the check now tests each part of a hyphen or slash token. | words split | pages.spec › PAGE-12 /learn-meditation/ (Chromium and WebKit) |
 | EXT-01 | Every external link in the page bodies | target=_blank always has noopener | NONE | content.spec › EXT-01 |

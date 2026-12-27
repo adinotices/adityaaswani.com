@@ -206,7 +206,7 @@ test.describe('LINKS: /links', () => {
   test('LINKS-01 the main cards: essays and the external causes open in new tabs; Support stays on site', async ({ page }) => {
     await page.goto('/links/');
     const cards = page.locator('.link-card');
-    expect(await cards.count()).toBe(4);
+    expect(await cards.count()).toBe(5);
     for (const c of await cards.all()) {
       const href = await c.getAttribute('href');
       if (href.startsWith('/')) expect(await c.getAttribute('target')).toBeNull();
@@ -214,6 +214,14 @@ test.describe('LINKS: /links', () => {
     }
     await page.locator('.link-card', { hasText: 'Support my work' }).click();
     await expect(page).toHaveURL(/\/support\/$/);
+  });
+
+  test('LINKS-07 the second card is the trial registration', async ({ page }) => {
+    await page.goto('/links/');
+    const second = page.locator('.link-card').nth(1);
+    await expect(second).toHaveAttribute('href', 'https://dxe.io/register');
+    await expect(second).toContainText('January 25');
+    await expect(second).toBeVisible();
   });
 
   test('LINKS-02 the build list links each product, and coming-soon ones with no site go to the home newsletter', async ({ page }) => {
@@ -273,47 +281,6 @@ test.describe('CONTACT and MED', () => {
       await expect(out).toHaveAttribute('rel', /noopener/);
       await expect(card.locator('.intermediary-links a[href^="mailto:"]')).toHaveCount(1);
     }
-  });
-
-  // RETREAT-NOTE (delete with the note after 2026-12-13). The page carries both lines; the build hides one, and
-  // /retreat-note.js swaps them in the browser from 2026-12-13 05:00 UTC, so a build from before the cutoff still
-  // flips without a deploy. Playwright's clock fixes Date.now in the page, so both sides of the cutoff run today.
-  const RETREAT_CUTOFF = Date.UTC(2026, 11, 13, 5);
-  const retreatOn = (page) => page.locator('[data-retreat="on"]');
-  const retreatOff = (page) => page.locator('[data-retreat="off"]');
-
-  test('CONTACT-06 before 2026-12-13 05:00 UTC the Response Time card says replies are paused', async ({ page }) => {
-    test.skip(Date.now() >= RETREAT_CUTOFF, 'builds from after the cutoff hide the note at build time; tests/retreat-note-expiry.test.mjs then asks for its removal');
-    await page.clock.setFixedTime(RETREAT_CUTOFF - 1000); // 04:59:59 UTC, the last second of the note
-    await page.goto('/contact/');
-    await expect(retreatOn(page)).toBeVisible();
-    await expect(retreatOn(page)).toContainText('replies are paused until then');
-    await expect(retreatOff(page)).toBeHidden();
-  });
-
-  test('CONTACT-06 PAGE-13 from 2026-12-13 05:00 UTC /retreat-note.js brings back the 24-48 hour line', async ({ page }) => {
-    const scriptLoads = [];
-    page.on('response', (r) => { if (new URL(r.url()).pathname === '/retreat-note.js') scriptLoads.push(r.status()); });
-    await page.clock.setFixedTime(RETREAT_CUTOFF); // the first second after the retreat
-    await page.goto('/contact/');
-    await expect(retreatOff(page)).toBeVisible();
-    await expect(retreatOff(page)).toContainText('within 24-48 hours');
-    await expect(retreatOn(page)).toBeHidden();
-    // Served from the site's own origin and allowed by the CSP (the guard fixture fails the test on a CSP refusal).
-    expect(scriptLoads).toEqual([200]);
-  });
-});
-
-test.describe('CONTACT-06 PAGE-13 with JavaScript off', () => {
-  test.use({ javaScriptEnabled: false });
-  test('exactly one Response Time line shows: the build-time state', async ({ page }) => {
-    await page.goto('/contact/');
-    const on = page.locator('[data-retreat="on"]');
-    const off = page.locator('[data-retreat="off"]');
-    const shown = [await on.isVisible(), await off.isVisible()];
-    expect(shown.filter(Boolean)).toHaveLength(1);
-    // A build made before the cutoff shows the note; the weekly rebuild after it shows the usual line.
-    if (Date.now() < Date.UTC(2026, 11, 13, 5) && !process.env.E2E_BASE_URL) expect(shown).toEqual([true, false]);
   });
 });
 
