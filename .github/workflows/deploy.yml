@@ -28,11 +28,9 @@ env:
 jobs:
   build:
     name: Build
-    # DEPLOY-15 (audit 2026-11-10 A1/A2): ci-runner-1 is persistent, shared with five private repos, and its `ci`
-    # user has passwordless sudo. A PR from a fork or a bot (Dependabot: npm ci runs the new packages' install
-    # scripts) runs on a throwaway GitHub-hosted VM instead, free on a public repo. Pushes, the schedule, manual
-    # runs and same-repo PRs by people keep the self-hosted runner. Same expression in e2e.yml.
-    runs-on: ${{ (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !endsWith(github.event.pull_request.user.login, '[bot]') && !endsWith(github.actor, '[bot]'))) && fromJSON('["self-hosted","linux","gcp"]') || 'ubuntu-latest' }}
+    # DEPLOY-15: always a throwaway GitHub-hosted VM, free on a public repo. The self-hosted runner this used to
+    # name was gone by 2026-12-27 and every deploy waited for it until it was cancelled.
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: read
@@ -95,7 +93,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     needs: build
     if: github.event_name != 'pull_request'
-    runs-on: [self-hosted, linux, gcp]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: write

@@ -25,9 +25,8 @@ concurrency:
 jobs:
   changes:
     name: Changed paths
-    # DEPLOY-15 (audit 2026-11-10 A1/A2): fork and bot PRs run on a throwaway GitHub-hosted VM, never on the
-    # shared, sudo-capable ci-runner-1. Same expression as deploy.yml; the jobs below reuse it (*runner).
-    runs-on: &runner ${{ (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !endsWith(github.event.pull_request.user.login, '[bot]') && !endsWith(github.actor, '[bot]'))) && fromJSON('["self-hosted","linux","gcp"]') || 'ubuntu-latest' }}
+    # DEPLOY-15: always a throwaway GitHub-hosted VM; the jobs below reuse this (*runner).
+    runs-on: &runner ubuntu-latest
     timeout-minutes: 5
     outputs:
       code: ${{ steps.diff.outputs.code }}
