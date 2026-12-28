@@ -64,6 +64,7 @@ test.describe('SUP: ladder and labels', () => {
     for (const t of monthly.tiers) {
       await pick(page, `${fmt(t.cents)}/month`);
       const line = await page.locator('#impact').textContent();
+      expect(line).not.toMatch(/hosting|server/i);
       expect(line?.trim()).toBeTruthy();
       seen.add(line);
     }

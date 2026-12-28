@@ -8,20 +8,20 @@ import { feeCents, fmt, tierFeeErrors } from '../../scripts/donate.js';
 const isTest = supportLinks.mode === 'test';
 const { fees, oneTime, monthly, checkout } = supportLinks;
 
-// Editable copy: the line shown under the amount ladder for each selection.
+// Editable copy: the line shown under the amount ladder for each selection. Animal rights work first, then mindfulness (Aditya, 2026-12-28).
 const impact = {
   monthly: {
     300: "Small and steady. Steady is what lets me plan.",
-    500: "About a coffee a month. Ten of these cover all the hosting.",
-    1000: "Covers a real share of the hosting, and the rest goes to time.",
-    2500: "Mostly time: hours each month for the animals or the practice instead of paid work.",
+    500: "About a coffee a month. It adds up to time for the animals.",
+    1000: "Goes primarily to my animal rights work, and also to my work spreading mindfulness.",
+    2500: "Hours each month for the animals first, and for spreading mindfulness, instead of paid work.",
   },
   once: {
-    500: "A thank-you. It goes into the shared hosting pot.",
-    1000: "About a week of server costs across the projects.",
-    2500: "Goes toward time for the work.",
-    5000: "A meaningful block of time for the animals or the practice.",
-    other: "Every amount goes to the same place: servers first, then time.",
+    500: "A thank-you. It helps me keep fighting for animals.",
+    1000: "Goes primarily to my animal rights work, and also to my work spreading mindfulness.",
+    2500: "Goes toward time for the work, animals first.",
+    5000: "A meaningful block of time, mostly for the animals and also for spreading mindfulness.",
+    other: "Every amount goes to the same place: animal rights work first, then mindfulness.",
   },
 };
 
