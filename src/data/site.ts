@@ -75,7 +75,7 @@ export const products: Product[] = [
     slug: "pausepal",
     name: "PausePal",
     pitch: "Meditate with a buddy every week. Get matched with one partner at times that suit you both, and keep each other showing up.",
-    status: "live",
+    status: "coming-soon",
     updated: "2026-10",
     url: "https://pausepal.co",
     linkLabel: "pausepal.co",
@@ -99,7 +99,7 @@ export const products: Product[] = [
     name: "Amberhall",
     pitch:
       "A tabletop adventure run by an AI game master. Friends join from their phones; the story, art and narration play on the big screen.",
-    status: "beta",
+    status: "coming-soon",
     updated: "2026-10",
     url: "https://amberhall.quest",
     linkLabel: "amberhall.quest",
