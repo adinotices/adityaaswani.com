@@ -4,6 +4,8 @@ import { test, expect, supportLinks } from './fixtures.mjs';
 test('THX-01 no type: just the thanks, no portal note', async ({ page }) => {
   await page.goto('/support/thanks/');
   await expect(page.locator('h1')).toContainText('Thank you');
+  // Owner, 2026-12-28: animal rights first, then mindfulness.
+  await expect(page.locator('.lead')).toContainText(/primarily to my animal rights work, and also to my work spreading mindfulness/);
   await expect(page.locator('#monthly-note')).toBeHidden();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
