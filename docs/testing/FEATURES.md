@@ -171,7 +171,7 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 
 | ID | Case | Expected (and invariant) | Was | Test |
 |---|---|---|---|---|
-| THX-01 | No type | Thanks only. No portal note, noindex, no canonical. | NONE | thanks.spec › THX-01 |
+| THX-01 | No type | Thanks only, saying the gift goes primarily to the animal rights work and also to spreading mindfulness (Aditya, 2026-12-28). No portal note, noindex, no canonical. | NONE | thanks.spec › THX-01 |
 | THX-02 | type=once | Thanks only. Nobody who gave once is asked to give monthly (Aditya, 2026-12-27); the $5-a-month card and its rows THX-03, 04, 05 and 10 are gone. | NONE | thanks.spec › THX-02 |
 | THX-06 | type=monthly from a Payment Link (no session_id) | The note shows. The portal link is the Payment Link portal. | NONE | thanks.spec › THX-06 |
 | THX-07 | type=monthly from the Worker (session_id) | The portal link is the Worker account's portal | NONE | thanks.spec › THX-07 |
