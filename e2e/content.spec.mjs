@@ -228,6 +228,12 @@ test.describe('LINKS: /links', () => {
     await page.goto('/links/');
     const items = page.locator('.build-item');
     expect(await items.count()).toBe(5);
+    // Owner, 2026-12-27: both say "Coming soon" and still link to their sites.
+    for (const [name, url] of [['PausePal', 'https://pausepal.co'], ['Amberhall', 'https://amberhall.quest']]) {
+      const item = items.filter({ hasText: name });
+      await expect(item.locator('.badge')).toHaveText('Coming soon');
+      await expect(item).toHaveAttribute('href', url);
+    }
     const noSite = page.locator('.build-item[href="/#newsletter"]');
     if (await noSite.count()) {
       await noSite.first().click();
