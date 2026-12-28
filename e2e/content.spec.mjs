@@ -216,12 +216,15 @@ test.describe('LINKS: /links', () => {
     await expect(page).toHaveURL(/\/support\/$/);
   });
 
-  test('LINKS-07 the second card is the trial registration', async ({ page }) => {
+  test('LINKS-07 the order of the cards, with Support my work first and in its own color', async ({ page }) => {
     await page.goto('/links/');
-    const second = page.locator('.link-card').nth(1);
-    await expect(second).toHaveAttribute('href', 'https://dxe.io/register');
-    await expect(second).toContainText('January 25');
-    await expect(second).toBeVisible();
+    const cards = page.locator('.link-card');
+    // Owner, 2026-12-27.
+    await expect(cards.locator('.link-title')).toHaveText([/^Support my work/, /^Join us at the trial on January 25/, /^Sign the petition/, /^Donate to our legal defense fund/, /^Subscribe/]);
+    await expect(cards.nth(1)).toHaveAttribute('href', 'https://dxe.io/register');
+    const colors = await cards.evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+    expect(new Set(colors.slice(1)).size).toBe(1);
+    expect(colors[0]).not.toBe(colors[1]);
   });
 
   test('LINKS-02 the build list links each product, and coming-soon ones with no site go to the home newsletter', async ({ page }) => {

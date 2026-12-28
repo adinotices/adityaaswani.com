@@ -135,8 +135,8 @@ for (const p of PAGES) {
         test.skip(browserName !== 'chromium', 'axe results do not depend on the engine; Chromium desktop and phone cover both layouts');
         await page.emulateMedia({ colorScheme: scheme });
         await page.goto(p.path);
-        // Upsell and portal note are hidden by default; show both so they are checked too.
-        if (p.path === '/support/thanks/') await page.goto('/support/thanks/?type=once');
+        // The portal note is hidden by default; show it so it is checked too.
+        if (p.path === '/support/thanks/') await page.goto('/support/thanks/?type=monthly');
         const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
         expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} (${v.nodes[0]?.target})`)).toEqual([]);
       });

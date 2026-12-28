@@ -40,7 +40,7 @@ Counts are from `--stats` on 2026-10-13, after this run; updated 2026-10-20 (MAT
 |---|---|---|---|---|---|
 | 1 | Support: give flow | 45 | 31 | 3 | Money. A broken button loses a gift silently. |
 | 2 | Newsletter subscribe | 14 | 14 | 5 | The main call to action on three pages. It was broken in every browser (NEWS-12). |
-| 3 | Support: thank-you page | 13 | 12 | 1 | The upsell and the manage-or-cancel link after paying. |
+| 3 | Support: thank-you page | 9 | 8 | 1 | The manage-or-cancel link after paying. |
 | 4 | Header, mobile menu, footer | 29 | 18 | 1 | Every page, every phone. |
 | 5 | Light/dark theme | 13 | 10 | 2 | Every page. A flash or a lost choice is visible at once. |
 | 6 | Page rendering and layout | 13 | 11 | 1 | Broken images, sideways scroll, fonts. |
@@ -57,7 +57,7 @@ Counts are from `--stats` on 2026-10-13, after this run; updated 2026-10-20 (MAT
 | 17 | Build and deploy | 14 | 13 | 0 | Owner-facing; a bad deploy is caught by the nightly. |
 | 18 | Design previews (off-site) | 4 | 3 | 2 | Off the public site. |
 | 19 | Test matrix upkeep | 10 | 10 | 0 | Keeps this file honest. |
-| | **Total** | **242** | **184** | **22** | |
+| | **Total** | **238** | **180** | **22** | |
 
 ## Coverage by platform
 
@@ -167,21 +167,16 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 
 **Invariants:**
 - noindex, and left out of the sitemap.
-- The upsell sends a $5 monthly Worker checkout, falling back to the $5 Payment Link.
 - The portal link matches how the gift was made: Payment Link portal with no `session_id`, Worker account portal with one.
 
 | ID | Case | Expected (and invariant) | Was | Test |
 |---|---|---|---|---|
-| THX-01 | No type | Thanks only. No upsell, no portal note, noindex, no canonical. | NONE | thanks.spec › THX-01 |
-| THX-02 | type=once | The $5-a-month upsell shows. "No thanks" hides it. | NONE | thanks.spec › THX-02 |
-| THX-03 | Upsell Yes | One Worker POST of 500 cents monthly without fees, then Stripe | NONE | thanks.spec › THX-03 |
-| THX-04 | Upsell Yes, Worker down | Goes to the $5 monthly Payment Link | NONE | thanks.spec › THX-04 |
-| THX-05 | Upsell Yes clicked twice | One request | NONE | thanks.spec › THX-05 |
+| THX-01 | No type | Thanks only. No portal note, noindex, no canonical. | NONE | thanks.spec › THX-01 |
+| THX-02 | type=once | Thanks only. Nobody who gave once is asked to give monthly (Aditya, 2026-12-27); the $5-a-month card and its rows THX-03, 04, 05 and 10 are gone. | NONE | thanks.spec › THX-02 |
 | THX-06 | type=monthly from a Payment Link (no session_id) | The note shows. The portal link is the Payment Link portal. | NONE | thanks.spec › THX-06 |
 | THX-07 | type=monthly from the Worker (session_id) | The portal link is the Worker account's portal | NONE | thanks.spec › THX-07 |
 | THX-08 | Stripe's return URL has no trailing slash | The 301 to /support/thanks/ keeps type and session_id (GitHub Pages and the local server) | NONE | thanks.spec › THX-08 |
-| THX-09 | Unknown or hostile type (`<script>`) | Neither block shows. Nothing is injected. | NONE | thanks.spec › THX-09 |
-| THX-10 | Back from the upsell checkout | The Yes button is usable again, not stuck | NONE | thanks.spec › THX-10 |
+| THX-09 | Unknown or hostile type (`<script>`) | The portal note stays hidden. Nothing is injected. | NONE | thanks.spec › THX-09 |
 | THX-11 | Not in the sitemap | `/support/thanks` is absent | build | pages.spec › SEO-01; build-output.test › the sitemap lists only the public pages and no /preview page |
 | THX-12 | A refresh or second visit days later | Same page, no double charge (nothing is charged here) | NONE | NONE (stateless page; nothing to assert beyond THX-01..09) |
 | THX-13 | /support/thanks with text at 200% on a 390 px phone (2026-11-01) | Words stay whole. **Bug found 2026-11-01:** `Unconditiona / lly.` | NONE | pages.spec › THX-13 (Chromium and WebKit) |
@@ -269,7 +264,7 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 
 | ID | Case | Expected (and invariant) | Was | Test |
 |---|---|---|---|---|
-| A11Y-01 | axe (WCAG 2.1 A/AA + best practice) on every page, light and dark, desktop and phone | 0 violations. The thank-you page is checked with the upsell showing. | NONE | pages.spec › A11Y-01 (6 pages × 2 schemes × Chromium desktop + phone) |
+| A11Y-01 | axe (WCAG 2.1 A/AA + best practice) on every page, light and dark, desktop and phone | 0 violations. The thank-you page is checked with the monthly note showing. | NONE | pages.spec › A11Y-01 (6 pages × 2 schemes × Chromium desktop + phone) |
 | A11Y-02 | /support Other field error | Described by the error, which is aria-live; no axe violations with the error showing | NONE | pages.spec › A11Y-02 |
 | A11Y-03 | Keyboard-only giving | Tab to an amount, arrows to change, Tab to Give, Enter | NONE | support.spec › A11Y-03 (Chromium and Firefox, Safari needs Option+Tab); support.spec › GIVE-03 |
 | A11Y-04 | Copy status announced | role=status gets "Copied" | unit | content.spec › COPY-01; copy-email.test › success path writes the data-copy text, announces Copied, then resets after the timer |
@@ -324,7 +319,7 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 | LINKS-04 | Social tiles | 12 tiles, new tab, noopener | NONE | content.spec › LINKS-04 |
 | LINKS-05 | Subscribe form | See NEWS-01..03 | NONE | newsletter.spec › NEWS-01 (/links/) |
 | LINKS-06 | Opened from Instagram/TikTok in-app browsers | Loads and links work | NONE | NONE (needs the real apps; monthly fresh-user pass) |
-| LINKS-07 | Trial registration (Aditya, 2026-12-27) | The second card opens https://dxe.io/register in a new tab. Take it down when the trial is over. | NONE | content.spec › LINKS-07 |
+| LINKS-07 | Order of the main cards (Aditya, 2026-12-27) | Support my work first and in its own color, then the trial registration (https://dxe.io/register; take it down when the trial is over), the petition, the legal defense fund, the blog. | NONE | content.spec › LINKS-07 |
 
 ## 11. /contact and /learn-meditation
 
