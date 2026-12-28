@@ -92,7 +92,7 @@ The Give card sends `{site:'aditya', amount_cents, interval, cover_fees}` to the
 | SUP-01 | First visit, JS on | Monthly selected, $5 marked Suggested, button "Give $5 a month", callout and "Cancel anytime" shown, fee box unchecked. The button is a `role=button` with no href, so it can't bypass the Worker. The test badge appears only in test mode. | NONE | support.spec › SUP-01 |
 | SUP-02 | Each monthly tier ($3/$5/$10/$25), fees off and on | The button shows the tier price, and with fees the Payment Link fee total ($3.40, $5.46, $10.61, $26.06) | unit | support.spec › SUP-02; donate.test › monthly preset fees equal support-links.json feeCents |
 | SUP-03 | Switch to One-time and back | Own ladder with $10 suggested. Every preset labels "Give $X once". The callout and cancel note are hidden. Switching back restores the monthly selection. | NONE | support.spec › SUP-03 |
-| SUP-04 | Impact line per amount | Every preset has its own line, and it changes with the amount | NONE | support.spec › SUP-04 |
+| SUP-04 | Impact line per amount | Every preset has its own line, and it changes with the amount. The lines put the animal rights work first, then mindfulness, never the servers (Aditya, 2026-12-28). | NONE | support.spec › SUP-04 |
 | SUP-05 | Fee checkbox label | "Add $X to cover card fees, so the full $Y reaches me" tracks the chosen amount in both frequencies | NONE | support.spec › SUP-05 |
 | SUP-06 | Fee formula at the edges | fee = ceil((a+30)/(1-0.029)) - a, in integers, for every amount from $1 to $1000 | unit | donate.test › feeCents matches the contract formula across the range; donate.test › feeCents matches the contract examples |
 | SUP-07 | Price formatting | $5, $7.50, $12.34 (no ".00" on whole dollars) | unit | donate.test › fmt |
