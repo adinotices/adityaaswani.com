@@ -319,7 +319,7 @@ Where Stripe returns the donor. The page reads `type` (`once` or `monthly`) and 
 | ID | Case | Expected (and invariant) | Was | Test |
 |---|---|---|---|---|
 | LINKS-01 | Main cards | 5 cards. External ones open in a new tab with noopener. Support stays on the site and opens /support/. | NONE | content.spec › LINKS-01 |
-| LINKS-02 | Build list | 5 products. Ones without a site go to /#newsletter in view. | NONE | content.spec › LINKS-02 |
+| LINKS-02 | Build list | 5 products. PausePal and Amberhall say "Coming soon" and still link to their sites (2026-12-27). Ones without a site go to /#newsletter in view. | NONE | content.spec › LINKS-02 |
 | LINKS-03 | Own top bar | No site header. Support pill and theme switch present. og:image is og-links.jpg. | NONE | content.spec › LINKS-03 |
 | LINKS-04 | Social tiles | 12 tiles, new tab, noopener | NONE | content.spec › LINKS-04 |
 | LINKS-05 | Subscribe form | See NEWS-01..03 | NONE | newsletter.spec › NEWS-01 (/links/) |
