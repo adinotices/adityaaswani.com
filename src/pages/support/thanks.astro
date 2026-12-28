@@ -5,8 +5,7 @@ import Footer from '../../components/Footer.astro';
 import supportLinks from '../../data/support-links.json';
 import { newsletter } from '../../data/site';
 
-const { portalUrl, monthly, checkout } = supportLinks;
-const monthly5 = monthly.tiers.find((t) => t.cents === 500) ?? monthly.tiers[0];
+const { portalUrl, checkout } = supportLinks;
 ---
 
 <Layout title="Thank you — Aditya Aswani" description="Thank you for supporting Aditya Aswani's work." noindex>
@@ -19,14 +18,6 @@ const monthly5 = monthly.tiers.find((t) => t.cents === 500) ?? monthly.tiers[0];
       <p>It goes into the servers behind the mindfulness tools and, mostly, into the time to keep fighting for animals and building the practice.</p>
 
       <p id="monthly-note" hidden data-portal-worker={checkout.portalUrl}>You can <a id="portal-link" href={portalUrl}>manage or cancel your monthly support</a> anytime.</p>
-
-      <section id="upsell" class="card" aria-labelledby="upsell-heading" hidden>
-        <h2 id="upsell-heading">Would you like to give $5 a month from now on?</h2>
-        <div class="actions">
-          <a class="primary" id="upsell-yes" href={monthly5.url}>Yes, give $5 a month</a>
-          <button type="button" class="plain" id="upsell-no">No thanks, this is perfect</button>
-        </div>
-      </section>
 
       <section class="card" aria-labelledby="news-heading">
         <h2 id="news-heading">Want the essays?</h2>
@@ -49,12 +40,9 @@ const monthly5 = monthly.tiers.find((t) => t.cents === 500) ?? monthly.tiers[0];
 </Layout>
 
 <script>
-  import { startCheckout } from '../../scripts/donate.js';
-
   const params = new URLSearchParams(location.search);
   const type = params.get('type');
   const show = (id: string) => { document.getElementById(id)!.hidden = false; };
-  if (type === 'once') show('upsell');
   if (type === 'monthly') {
     show('monthly-note');
     // A session_id means the gift went through the Worker checkout, so it lives in the aditya portal.
@@ -63,34 +51,6 @@ const monthly5 = monthly.tiers.find((t) => t.cents === 500) ?? monthly.tiers[0];
       (document.getElementById('portal-link') as HTMLAnchorElement).href = note.dataset.portalWorker!;
     }
   }
-
-  const yes = document.getElementById('upsell-yes') as HTMLAnchorElement;
-  const yesLabel = yes.textContent;
-  let yesBusy = false;
-  yes.addEventListener('click', async (e) => {
-    e.preventDefault();
-    if (yesBusy) return;
-    const fallback = yes.href;
-    yesBusy = true;
-    yes.textContent = 'Opening secure checkout…';
-    yes.setAttribute('aria-busy', 'true');
-    const res = await startCheckout({ site: 'aditya', amount_cents: 500, interval: 'month', cover_fees: false });
-    if (res.ok) { location.assign(res.url); return; }
-    yesBusy = false;
-    yes.textContent = yesLabel;
-    yes.removeAttribute('aria-busy');
-    location.assign(fallback);
-  });
-  window.addEventListener('pageshow', () => {
-    yesBusy = false;
-    yes.textContent = yesLabel;
-    yes.removeAttribute('aria-busy');
-  });
-
-  document.getElementById('upsell-no')!.addEventListener('click', () => {
-    document.getElementById('upsell')!.hidden = true;
-  });
-
 </script>
 
 <style>
@@ -104,12 +64,9 @@ const monthly5 = monthly.tiers.find((t) => t.cents === 500) ?? monthly.tiers[0];
   [hidden] { display: none !important; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 25.6px; margin-bottom: 1.5rem; }
   .card h2 { font-size: 1.35rem; margin-bottom: 1rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
-  .primary, .plain { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.5rem; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.5rem; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
   .primary { background: var(--btn-bg); color: var(--btn-ink); border: 2px solid var(--btn-bg); }
   .primary:hover { background: var(--btn-bg-hover); }
-  .plain { background: transparent; color: var(--ink); border: 2px solid var(--ink-2); }
-  .plain:hover { border-color: var(--ink); background: var(--bg-soft); }
   .status { margin: 0.75rem 0 0; min-height: 1.5em; color: var(--ink); }
   .news-tagline { color: var(--ink-2); margin: 0 0 1rem; }
   .news-form .news-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
